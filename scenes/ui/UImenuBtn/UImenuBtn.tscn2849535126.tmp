@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dfpcmicxyiw8p"]
+
+[ext_resource type="Script" uid="uid://c7ujl0oya2dq0" path="res://scenes/ui/UImenuBtn/script.gd" id="1_2awh0"]
+
+[node name="UImenuBtn" type="MenuButton" unique_id=2133234149]
+script = ExtResource("1_2awh0")
+metadata/_custom_type_script = "uid://e8yxw6escpf8"

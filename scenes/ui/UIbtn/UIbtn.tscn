@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://3e552pp0glfp"]
+
+[ext_resource type="FontFile" uid="uid://be7tcsqnm425l" path="res://assets/fonts/pixel.ttf" id="1_v5cx8"]
+[ext_resource type="Script" uid="uid://e8yxw6escpf8" path="res://scenes/ui/UIbtn/script.gd" id="2_c820f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gssu1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jhy40"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vrqbj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_07p7y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n4sqe"]
+
+[node name="UIbtn" type="Button" unique_id=1830273143]
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_v5cx8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gssu1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jhy40")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vrqbj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_07p7y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n4sqe")
+script = ExtResource("2_c820f")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

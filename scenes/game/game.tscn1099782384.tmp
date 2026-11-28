@@ -1,0 +1,797 @@
+[gd_scene format=3 uid="uid://cjimp5em23wgi"]
+
+[ext_resource type="Script" uid="uid://bl4s22mowse40" path="res://scenes/game/game.gd" id="1_lfrn8"]
+[ext_resource type="Texture2D" uid="uid://c4ydd7u8sca3i" path="res://assets/icons/kom.png" id="2_0sr1o"]
+[ext_resource type="Texture2D" uid="uid://bxlp61xsd7r3m" path="res://assets/icons/kom_n.png" id="3_5i0tg"]
+[ext_resource type="Texture2D" uid="uid://cxf5nglqgc6ce" path="res://assets/icons/stol_n.png" id="3_kelw5"]
+[ext_resource type="Texture2D" uid="uid://vgx5ec6rl5nr" path="res://assets/icons/stol.png" id="3_lfrn8"]
+[ext_resource type="Texture2D" uid="uid://dojeksdd67fcu" path="res://assets/icons/death.png" id="4_87uf6"]
+[ext_resource type="Texture2D" uid="uid://drvk35eohk883" path="res://assets/icons/death_n.png" id="5_2a8rs"]
+[ext_resource type="Texture2D" uid="uid://dr3i1w2ltcms8" path="res://assets/icons/lamp.png" id="6_2a8rs"]
+[ext_resource type="Texture2D" uid="uid://bijwyjkn4q4c2" path="res://assets/icons/123.png" id="7_bdhmt"]
+[ext_resource type="Texture2D" uid="uid://dxmudbcqyuutw" path="res://assets/icons/lamp_n.png" id="10_4j704"]
+[ext_resource type="Shader" uid="uid://enxufdd45a7k" path="res://assets/shaders/emission.gdshader" id="11_5jirj"]
+[ext_resource type="Script" uid="uid://b4nmimykwywb" path="res://scenes/game/paperControl.gd" id="12_1iff4"]
+[ext_resource type="Texture2D" uid="uid://dj7npmhak1msq" path="res://assets/icons/paper.png" id="12_3jaai"]
+[ext_resource type="Texture2D" uid="uid://c3i268gr7s0lu" path="res://assets/icons/lampemiss.png" id="12_vaxfo"]
+[ext_resource type="Texture2D" uid="uid://dcfr32jluq7rl" path="res://assets/icons/normalmap1_n.png" id="13_1iff4"]
+[ext_resource type="Texture2D" uid="uid://dh654f2jen7eh" path="res://assets/icons/123_n.png" id="13_vaxfo"]
+[ext_resource type="Texture2D" uid="uid://bmrmrwv3n57hm" path="res://assets/icons/dialog.png" id="14_otnwt"]
+[ext_resource type="Script" uid="uid://se46u1xgk3ax" path="res://scenes/game/script.gd" id="14_pg2xm"]
+[ext_resource type="FontFile" uid="uid://be7tcsqnm425l" path="res://assets/fonts/pixel.ttf" id="15_3xj4h"]
+[ext_resource type="Texture2D" uid="uid://wfhbl1qj7y44" path="res://assets/icons/deatchicon.png" id="16_5v6r0"]
+[ext_resource type="Texture2D" uid="uid://xawgkvd26bgm" path="res://assets/icons/deatchicon_n.png" id="17_10c2w"]
+[ext_resource type="Texture2D" uid="uid://cver0tp0ttd0" path="res://assets/icons/border.png" id="17_uyinl"]
+[ext_resource type="PackedScene" uid="uid://3e552pp0glfp" path="res://scenes/ui/UIbtn/UIbtn.tscn" id="19_10c2w"]
+[ext_resource type="Texture2D" uid="uid://7k3ue4yycb0p" path="res://assets/icons/vinietka2.png" id="21_gc57s"]
+[ext_resource type="Texture2D" uid="uid://d2gvohucfg1wl" path="res://assets/icons/dosiePart.png" id="22_4vuph"]
+[ext_resource type="Script" uid="uid://6rwtoj0swio0" path="res://scenes/game/dosie.gd" id="22_firvq"]
+[ext_resource type="Texture2D" uid="uid://hs0b3kiu7osy" path="res://assets/icons/manicon.png" id="23_l2dhg"]
+[ext_resource type="Texture2D" uid="uid://mykkolc6ivg3" path="res://assets/icons/manicon_n.png" id="24_firvq"]
+[ext_resource type="Texture2D" uid="uid://nxajkdbed5q6" path="res://assets/icons/womanicon.png" id="25_8krtj"]
+[ext_resource type="Texture2D" uid="uid://obacjf5cf1bq" path="res://assets/icons/womanicon_n.png" id="26_fydea"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_yf5fn"]
+diffuse_texture = ExtResource("2_0sr1o")
+normal_texture = ExtResource("3_5i0tg")
+
+[sub_resource type="Gradient" id="Gradient_pg2xm"]
+offsets = PackedFloat32Array(0, 0.4389881, 1)
+colors = PackedColorArray(1, 1, 1, 0.7176471, 1, 1, 1, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yf5fn"]
+gradient = SubResource("Gradient_pg2xm")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.625)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gc57s"]
+lifetime_randomness = 0.7
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+direction = Vector3(0.25, 1, 0.25)
+initial_velocity_min = -8.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_57qmd"]
+diffuse_texture = ExtResource("6_2a8rs")
+normal_texture = ExtResource("10_4j704")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kp23o"]
+shader = ExtResource("11_5jirj")
+shader_parameter/emission_color = Color(0.76509804, 0.8973158, 1, 1)
+shader_parameter/emission_strength = 1.0400000494
+
+[sub_resource type="Gradient" id="Gradient_bdhmt"]
+offsets = PackedFloat32Array(0, 0.4940476, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.4285714, 0.4285714, 0.4285714, 0.4285714, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_bdhmt")
+width = 1920
+height = 1080
+fill = 1
+fill_from = Vector2(0.495, 0.46444446)
+fill_to = Vector2(0.50625, 1)
+
+[sub_resource type="Gradient" id="Gradient_3jaai"]
+offsets = PackedFloat32Array(0, 0.9910714)
+colors = PackedColorArray(0.88235295, 0.8980392, 0.9882353, 0.03137255, 0.45882353, 0.45882353, 0.45882353, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1iff4"]
+gradient = SubResource("Gradient_3jaai")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.7)
+metadata/_snap_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8b66f"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 4.0
+
+[sub_resource type="Gradient" id="Gradient_8b66f"]
+offsets = PackedFloat32Array(0, 0.9910714)
+colors = PackedColorArray(0.88235295, 0.8980392, 0.9882353, 0.03137255, 0.45882353, 0.45882353, 0.45882353, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4vuph"]
+gradient = SubResource("Gradient_8b66f")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.7)
+metadata/_snap_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3jaai"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 4.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_d0u6y"]
+diffuse_texture = ExtResource("4_87uf6")
+normal_texture = ExtResource("5_2a8rs")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_g4v7s"]
+diffuse_texture = ExtResource("3_lfrn8")
+normal_texture = ExtResource("3_kelw5")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7numd"]
+diffuse_texture = ExtResource("12_3jaai")
+normal_texture = ExtResource("13_1iff4")
+
+[sub_resource type="Gradient" id="Gradient_gc57s"]
+offsets = PackedFloat32Array(0, 0.2767857, 1)
+colors = PackedColorArray(1, 1, 1, 0.3529412, 1, 1, 1, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0u6y"]
+gradient = SubResource("Gradient_gc57s")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.7, 0.4)
+metadata/_snap_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3gngh"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+direction = Vector3(0.25, 1, 0.25)
+initial_velocity_min = -8.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.5
+scale_max = 2.0
+
+[sub_resource type="Gradient" id="Gradient_wdnak"]
+offsets = PackedFloat32Array(0, 0.9910714)
+colors = PackedColorArray(0.88235295, 0.8980392, 0.9882353, 0.05490196, 0.45882353, 0.45882353, 0.45882353, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h48ew"]
+gradient = SubResource("Gradient_wdnak")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.7)
+metadata/_snap_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1iff4"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+direction = Vector3(-4, -1, 0)
+spread = 15.0
+initial_velocity_min = 14.0
+initial_velocity_max = 25.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+turbulence_noise_scale = 8.0
+
+[sub_resource type="Gradient" id="Gradient_fty5b"]
+offsets = PackedFloat32Array(0, 0.9910714)
+colors = PackedColorArray(0.88235295, 0.8980392, 0.9882353, 0.05490196, 0.45882353, 0.45882353, 0.45882353, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l2dhg"]
+gradient = SubResource("Gradient_fty5b")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.7)
+metadata/_snap_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fcnqv"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+direction = Vector3(4, -1, 0)
+spread = 15.0
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+turbulence_noise_scale = 8.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5v6r0"]
+diffuse_texture = ExtResource("16_5v6r0")
+normal_texture = ExtResource("17_10c2w")
+
+[sub_resource type="Gradient" id="Gradient_uyinl"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_57qmd"]
+gradient = SubResource("Gradient_uyinl")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_p1u0y"]
+diffuse_texture = ExtResource("22_4vuph")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5s0fj"]
+diffuse_texture = ExtResource("23_l2dhg")
+normal_texture = ExtResource("24_firvq")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_33x8s"]
+diffuse_texture = ExtResource("25_8krtj")
+normal_texture = ExtResource("26_fydea")
+
+[sub_resource type="GDScript" id="GDScript_firvq"]
+script/source = "extends Button
+
+@onready var pointer = preload(\"res://assets/cursors/cursor_pointer.png\")
+@onready var default = preload(\"res://assets/cursors/cursor_default.png\")
+
+@onready var dosieManager = $\"../../../..\"
+
+var active: bool = true
+
+var baseColor = Color.BLACK
+
+func _ready() -> void:
+	baseColor = get_theme_color(\"font_color\")
+
+func _on_mouse_entered() -> void:
+	active = dosieManager.isBackBtnActive
+	if active:
+		self.add_theme_color_override(\"font_hover_color\", Color.WHITE)
+		self.add_theme_color_override(\"font_color\", Color.WHITE)
+		Input.set_custom_mouse_cursor(pointer, Input.CURSOR_ARROW, Vector2(6, 0))
+	else:
+		self.add_theme_color_override(\"font_hover_color\", baseColor)
+		self.add_theme_color_override(\"font_color\", baseColor)
+
+func _on_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, \"theme_override_colors/font_color\", baseColor, 0.5)
+	Input.set_custom_mouse_cursor(default, Input.CURSOR_ARROW, Vector2(0, 0))
+"
+
+[sub_resource type="GDScript" id="GDScript_8krtj"]
+script/source = "extends Button
+
+@onready var pointer = preload(\"res://assets/cursors/cursor_pointer.png\")
+@onready var default = preload(\"res://assets/cursors/cursor_default.png\")
+
+var baseColor = Color.BLACK
+
+@onready var dosieManager = $\"../../../..\"
+
+var active: bool = true
+
+func _ready() -> void:
+	baseColor = get_theme_color(\"font_color\")
+
+func _on_mouse_entered() -> void:
+	active = dosieManager.isNextBtnActive
+	if active:
+		self.add_theme_color_override(\"font_hover_color\", Color.WHITE)
+		self.add_theme_color_override(\"font_color\", Color.WHITE)
+		Input.set_custom_mouse_cursor(pointer, Input.CURSOR_ARROW, Vector2(6, 0))
+	else:
+		self.add_theme_color_override(\"font_hover_color\", baseColor)
+		self.add_theme_color_override(\"font_color\", baseColor)
+
+func _on_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, \"theme_override_colors/font_color\", baseColor, 0.5)
+	Input.set_custom_mouse_cursor(default, Input.CURSOR_ARROW, Vector2(0, 0))
+"
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5jirj"]
+diffuse_texture = ExtResource("7_bdhmt")
+normal_texture = ExtResource("13_vaxfo")
+
+[node name="Game" type="Node2D" unique_id=1464184527]
+script = ExtResource("1_lfrn8")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1523151928]
+modulate = Color(0.6, 0.60784316, 0.72156864, 1)
+texture_filter = 1
+offset_right = 1930.4348
+offset_bottom = 1080.0
+texture = SubResource("CanvasTexture_yf5fn")
+
+[node name="dark" type="CanvasModulate" parent="." unique_id=1296114466]
+color = Color(0.2940279, 0.29402775, 0.29402772, 1)
+
+[node name="lamp" type="Control" parent="." unique_id=919412283]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 638.0
+offset_top = -80.0
+offset_right = 1282.0
+offset_bottom = 242.0
+
+[node name="dust" type="GPUParticles2D" parent="lamp" unique_id=1309291124]
+position = Vector2(325, 733)
+scale = Vector2(5.075, 5.075)
+amount = 160
+texture = SubResource("GradientTexture2D_yf5fn")
+lifetime = 5.0
+preprocess = 1.41
+speed_scale = 0.25
+explosiveness = 0.31
+randomness = 0.66
+process_material = SubResource("ParticleProcessMaterial_gc57s")
+
+[node name="lampTexture" type="TextureRect" parent="lamp" unique_id=1738261333]
+texture_filter = 1
+layout_mode = 0
+offset_right = 644.0
+offset_bottom = 322.0
+texture = SubResource("CanvasTexture_57qmd")
+
+[node name="lampEmiss" type="TextureRect" parent="lamp" unique_id=999108097]
+texture_filter = 1
+material = SubResource("ShaderMaterial_kp23o")
+layout_mode = 0
+offset_right = 644.0
+offset_bottom = 322.0
+texture = ExtResource("12_vaxfo")
+
+[node name="light" type="PointLight2D" parent="lamp" unique_id=834057056]
+position = Vector2(330, 181)
+scale = Vector2(30.093748, 16.791626)
+color = Color(0.6392157, 1, 1, 1)
+energy = 16.0
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="coldBreathBackLayer3" type="GPUParticles2D" parent="." unique_id=551117391]
+position = Vector2(1040, 360)
+scale = Vector2(10, 10)
+amount = 12
+texture = SubResource("GradientTexture2D_1iff4")
+lifetime = 8.24
+speed_scale = 0.25
+process_material = SubResource("ParticleProcessMaterial_8b66f")
+
+[node name="coldBreathBackLayer2" type="GPUParticles2D" parent="." unique_id=523190277]
+position = Vector2(890, 360)
+scale = Vector2(10, 10)
+amount = 12
+texture = SubResource("GradientTexture2D_4vuph")
+lifetime = 8.24
+speed_scale = 0.25
+process_material = SubResource("ParticleProcessMaterial_3jaai")
+
+[node name="boss" type="Sprite2D" parent="." unique_id=1613388318]
+modulate = Color(0.39215687, 0.39215687, 0.39215687, 1)
+texture_filter = 1
+position = Vector2(960, 630)
+scale = Vector2(3.4, 3.4)
+texture = SubResource("CanvasTexture_d0u6y")
+
+[node name="stol" type="TextureRect" parent="." unique_id=695191061]
+modulate = Color(0.23529412, 0.23529412, 0.23529412, 1)
+texture_filter = 1
+offset_left = 301.0
+offset_top = 560.0
+offset_right = 1619.0
+offset_bottom = 1320.0
+texture = SubResource("CanvasTexture_g4v7s")
+
+[node name="paperControl" type="Control" parent="." unique_id=1144441233]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 840.0
+offset_top = 760.0
+offset_right = 1060.0
+offset_bottom = 960.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(110, 100)
+script = ExtResource("12_1iff4")
+
+[node name="paper" type="TextureButton" parent="paperControl" unique_id=683097987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("CanvasTexture_7numd")
+stretch_mode = 0
+
+[node name="frontDust" type="GPUParticles2D" parent="." unique_id=852793993]
+position = Vector2(966, 598)
+scale = Vector2(3.135, 3.135)
+amount = 40
+texture = SubResource("GradientTexture2D_d0u6y")
+lifetime = 5.0
+speed_scale = 0.2
+process_material = SubResource("ParticleProcessMaterial_3gngh")
+
+[node name="coldBreathFaceLeftLayer" type="GPUParticles2D" parent="." unique_id=277558846]
+position = Vector2(966, 427)
+scale = Vector2(2.325, 2.325)
+amount = 20
+texture = SubResource("GradientTexture2D_h48ew")
+lifetime = 60.0
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_1iff4")
+
+[node name="coldBreathFaceRightLayer" type="GPUParticles2D" parent="." unique_id=2068309144]
+position = Vector2(966, 427)
+scale = Vector2(5.4056253, 5.4056253)
+amount = 20
+texture = SubResource("GradientTexture2D_l2dhg")
+lifetime = 60.0
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_fcnqv")
+
+[node name="dialogManager" type="CanvasLayer" parent="." unique_id=316319047]
+visible = false
+script = ExtResource("14_pg2xm")
+
+[node name="dialogPanel" type="Control" parent="dialogManager" unique_id=169308459]
+light_mask = 0
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 760.0
+offset_right = 1560.0
+offset_bottom = 1040.0
+
+[node name="bg" type="TextureRect" parent="dialogManager/dialogPanel" unique_id=1059874307]
+light_mask = 0
+texture_filter = 1
+layout_mode = 0
+offset_right = 1200.0
+offset_bottom = 280.0
+texture = ExtResource("14_otnwt")
+expand_mode = 1
+
+[node name="name" type="Label" parent="dialogManager/dialogPanel" unique_id=1798142300]
+light_mask = 0
+layout_mode = 0
+offset_left = 473.0
+offset_top = 12.0
+offset_right = 729.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.7392882, 0.7392882, 0.7392882, 1)
+theme_override_fonts/font = ExtResource("15_3xj4h")
+theme_override_font_sizes/font_size = 40
+text = "Смерть"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="text" type="RichTextLabel" parent="dialogManager/dialogPanel" unique_id=1968217899]
+light_mask = 0
+layout_mode = 0
+offset_left = 264.0
+offset_top = 50.0
+offset_right = 1168.0
+offset_bottom = 186.0
+theme_override_colors/default_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_fonts/normal_font = ExtResource("15_3xj4h")
+theme_override_font_sizes/normal_font_size = 30
+
+[node name="icon" type="TextureRect" parent="dialogManager/dialogPanel" unique_id=710780118]
+modulate = Color(0.28668356, 0.2866836, 0.28668356, 1)
+light_mask = 2
+texture_filter = 1
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 232.0
+offset_bottom = 250.0
+texture = SubResource("CanvasTexture_5v6r0")
+
+[node name="light" type="PointLight2D" parent="dialogManager/dialogPanel" unique_id=1503154615]
+position = Vector2(32, 50)
+color = Color(0.6392157, 1, 1, 1)
+energy = 8.0
+range_layer_min = 1
+range_layer_max = 1
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_57qmd")
+
+[node name="border" type="TextureRect" parent="dialogManager/dialogPanel" unique_id=1354519481]
+modulate = Color(0.50534403, 0.5053441, 0.50534403, 1)
+light_mask = 0
+texture_filter = 1
+layout_mode = 0
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 232.0
+offset_bottom = 250.0
+texture = ExtResource("17_uyinl")
+
+[node name="next" parent="dialogManager/dialogPanel" unique_id=765326283 instance=ExtResource("19_10c2w")]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 218.0
+offset_right = 1168.0
+offset_bottom = 251.0
+focus_mode = 0
+focus_behavior_recursive = 1
+theme_override_colors/font_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_font_sizes/font_size = 30
+text = "Далее..."
+
+[node name="dosie" type="CanvasLayer" parent="." unique_id=2058662071]
+layer = 10
+script = ExtResource("22_firvq")
+
+[node name="dosie" type="Control" parent="dosie" unique_id=445567983]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 140.0
+offset_right = 1360.0
+offset_bottom = 940.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="pattern" type="TextureRect" parent="dosie/dosie" unique_id=1927931690]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_p1u0y")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="firstPage" type="Control" parent="dosie/dosie/pattern" unique_id=237537530]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="top" type="HBoxContainer" parent="dosie/dosie/pattern/firstPage" unique_id=1925807041]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 740.0
+offset_bottom = 195.0
+
+[node name="info" type="HBoxContainer" parent="dosie/dosie/pattern/firstPage/top" unique_id=660985272]
+layout_mode = 2
+
+[node name="v1" type="VBoxContainer" parent="dosie/dosie/pattern/firstPage/top/info" unique_id=2025308938]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="name" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v1" unique_id=1238917728]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "Имя:"
+vertical_alignment = 1
+
+[node name="age" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v1" unique_id=1020404865]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "Возраст:"
+vertical_alignment = 1
+
+[node name="w" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v1" unique_id=882553421]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "Вес:"
+vertical_alignment = 1
+
+[node name="space" type="Control" parent="dosie/dosie/pattern/firstPage/top/info" unique_id=2077617777]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="v2" type="VBoxContainer" parent="dosie/dosie/pattern/firstPage/top/info" unique_id=727763673]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="sex" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v2" unique_id=1574926939]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "Пол:"
+vertical_alignment = 1
+
+[node name="interval" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v2" unique_id=1285359684]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="h" type="Label" parent="dosie/dosie/pattern/firstPage/top/info/v2" unique_id=1751976213]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "Рост:"
+vertical_alignment = 1
+
+[node name="space2" type="Control" parent="dosie/dosie/pattern/firstPage/top/info" unique_id=1004343745]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="space" type="Control" parent="dosie/dosie/pattern/firstPage/top" unique_id=1587299120]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="iconMan" type="TextureRect" parent="dosie/dosie/pattern/firstPage/top" unique_id=2017830394]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("CanvasTexture_5s0fj")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="border" type="TextureRect" parent="dosie/dosie/pattern/firstPage/top/iconMan" unique_id=714484873]
+texture_filter = 1
+layout_mode = 0
+offset_right = 115.0
+offset_bottom = 115.0
+texture = ExtResource("17_uyinl")
+expand_mode = 1
+
+[node name="iconWoman" type="TextureRect" parent="dosie/dosie/pattern/firstPage/top" unique_id=1499180597]
+visible = false
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("CanvasTexture_33x8s")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="border" type="TextureRect" parent="dosie/dosie/pattern/firstPage/top/iconWoman" unique_id=225050940]
+texture_filter = 1
+layout_mode = 0
+offset_right = 115.0
+offset_bottom = 115.0
+texture = ExtResource("17_uyinl")
+expand_mode = 1
+
+[node name="bio" type="RichTextLabel" parent="dosie/dosie/pattern/firstPage" unique_id=1987211470]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 235.0
+offset_right = 740.0
+offset_bottom = 640.0
+theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/normal_font_size = 24
+
+[node name="anyPage" type="Control" parent="dosie/dosie/pattern" unique_id=665014417]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="bio" type="RichTextLabel" parent="dosie/dosie/pattern/anyPage" unique_id=194002716]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 740.0
+offset_bottom = 640.0
+theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/normal_font_size = 24
+
+[node name="buttons" type="HBoxContainer" parent="dosie/dosie/pattern" unique_id=1443495442]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 680.0
+offset_right = 740.0
+offset_bottom = 720.0
+
+[node name="back" parent="dosie/dosie/pattern/buttons" unique_id=1830273143 instance=ExtResource("19_10c2w")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 40
+text = "Назад"
+script = SubResource("GDScript_firvq")
+
+[node name="space" type="Control" parent="dosie/dosie/pattern/buttons" unique_id=1077359617]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ready" parent="dosie/dosie/pattern/buttons" unique_id=182048182 instance=ExtResource("19_10c2w")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 40
+text = "Закрыть"
+
+[node name="space2" type="Control" parent="dosie/dosie/pattern/buttons" unique_id=1082776835]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="next" parent="dosie/dosie/pattern/buttons" unique_id=2058809268 instance=ExtResource("19_10c2w")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 40
+text = "Вперед"
+script = SubResource("GDScript_8krtj")
+
+[node name="overlay" type="CanvasLayer" parent="." unique_id=255479158]
+layer = 10
+
+[node name="deck" type="TextureRect" parent="overlay" unique_id=1004841351]
+modulate = Color(0.9340804, 0.9340805, 0.93408036, 1)
+offset_left = 2195.0
+offset_top = 269.00006
+offset_right = 2411.0
+offset_bottom = 620.00006
+rotation = 0.1675516
+texture = SubResource("CanvasTexture_5jirj")
+expand_mode = 1
+
+[node name="Eyelids1" type="ColorRect" parent="overlay" unique_id=1122409228]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="Eyelids2" type="ColorRect" parent="overlay" unique_id=112658143]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="vinietka" type="TextureRect" parent="overlay" unique_id=1102771135]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("21_gc57s")
+
+[node name="debug" type="Label" parent="overlay" unique_id=1864657699]
+offset_right = 40.0
+offset_bottom = 17.0
+
+[node name="camera" type="Camera2D" parent="." unique_id=74099089]
+position = Vector2(965, 540)
+
+[connection signal="mouse_entered" from="paperControl/paper" to="paperControl" method="_on_paper_mouse_entered"]
+[connection signal="mouse_exited" from="paperControl/paper" to="paperControl" method="_on_paper_mouse_exited"]
+[connection signal="pressed" from="paperControl/paper" to="paperControl" method="_on_paper_pressed"]
+[connection signal="pressed" from="dialogManager/dialogPanel/next" to="dialogManager" method="_on_next_pressed"]
+[connection signal="mouse_entered" from="dosie/dosie" to="dosie" method="_on_dosie_mouse_entered"]
+[connection signal="mouse_exited" from="dosie/dosie" to="dosie" method="_on_dosie_mouse_exited"]
+[connection signal="pressed" from="dosie/dosie/pattern/buttons/back" to="dosie" method="_on_back_pressed"]
+[connection signal="pressed" from="dosie/dosie/pattern/buttons/next" to="dosie" method="_on_next_pressed"]

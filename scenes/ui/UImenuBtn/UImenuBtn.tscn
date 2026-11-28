@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dfpcmicxyiw8p"]
+
+[ext_resource type="Script" uid="uid://c7ujl0oya2dq0" path="res://scenes/ui/UImenuBtn/script.gd" id="1_2awh0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2awh0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b31hh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x60lr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4w22d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nlvsg"]
+
+[node name="UImenuBtn" type="Button" unique_id=503383087]
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2awh0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_b31hh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_x60lr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4w22d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nlvsg")
+script = ExtResource("1_2awh0")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

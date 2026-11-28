@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://tf5ggl6p7n4j"]
+
+[ext_resource type="Script" uid="uid://inv1t3eon41s" path="res://scenes/settings/settings.gd" id="1_1slea"]
+[ext_resource type="Texture2D" uid="uid://8h2qbq6nvxph" path="res://assets/icons/light.png" id="1_tt6xx"]
+[ext_resource type="FontFile" uid="uid://be7tcsqnm425l" path="res://assets/fonts/pixel.ttf" id="2_1slea"]
+[ext_resource type="PackedScene" uid="uid://dfpcmicxyiw8p" path="res://scenes/ui/UImenuBtn/UImenuBtn.tscn" id="3_v1hle"]
+[ext_resource type="PackedScene" uid="uid://3e552pp0glfp" path="res://scenes/ui/UIbtn/UIbtn.tscn" id="4_vghtj"]
+[ext_resource type="Texture2D" uid="uid://c7kbpqaimkxti" path="res://assets/other/new_gradient_texture_2d.tres" id="5_v1hle"]
+
+[sub_resource type="Gradient" id="Gradient_vghtj"]
+interpolation_mode = 1
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h6son"]
+gradient = SubResource("Gradient_vghtj")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.6, 0.1)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_h6son"]
+interpolation_mode = 1
+colors = PackedColorArray(0.16129187, 0.17489266, 0.33015442, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p7ghj"]
+gradient = SubResource("Gradient_h6son")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.6, 0.1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h6son"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vimye"]
+bg_color = Color(0.23313537, 0.25118956, 0.4530307, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7ghj"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Settings" type="Node2D" unique_id=1034207339]
+script = ExtResource("1_1slea")
+
+[node name="bg" type="ColorRect" parent="." unique_id=313756112]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0.019607844, 1)
+
+[node name="dec" type="TextureRect" parent="." unique_id=159813556]
+modulate = Color(1, 1, 1, 0.4392157)
+texture_filter = 1
+custom_minimum_size = Vector2(50, 100)
+offset_left = 286.0
+offset_top = -169.0
+offset_right = 1672.0
+offset_bottom = 1217.0
+texture = ExtResource("1_tt6xx")
+
+[node name="inter" type="VBoxContainer" parent="." unique_id=1654270740]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 420.0
+offset_top = 310.5
+offset_right = 1500.0
+offset_bottom = 772.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="inter" unique_id=1025241149]
+layout_mode = 2
+alignment = 1
+
+[node name="name" type="Label" parent="inter/HBoxContainer" unique_id=817825745]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.37518752, 0.4049859, 0.6654185, 1)
+theme_override_fonts/font = ExtResource("2_1slea")
+theme_override_font_sizes/font_size = 55
+text = "Настройки"
+
+[node name="rows" type="HBoxContainer" parent="inter" unique_id=1452897956]
+layout_mode = 2
+
+[node name="columnLeft" type="VBoxContainer" parent="inter/rows" unique_id=1269256913]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="displayMode" parent="inter/rows/columnLeft" unique_id=1830273143 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Режим отображения"
+
+[node name="vsyncMode" parent="inter/rows/columnLeft" unique_id=734799086 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Верт. синхрон."
+
+[node name="FPSLock" parent="inter/rows/columnLeft" unique_id=2098685148 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Макс. FPS"
+
+[node name="columnRight" type="VBoxContainer" parent="inter/rows" unique_id=1073472741]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="auraEffect" parent="inter/rows/columnRight" unique_id=24680535 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Хроматический эффект"
+
+[node name="zernistMode" parent="inter/rows/columnRight" unique_id=705089072 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Зернистость"
+
+[node name="lightsConfig" parent="inter/rows/columnRight" unique_id=1111877626 instance=ExtResource("4_vghtj")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Настройки освещенности"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="inter" unique_id=770295176]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="volume" type="Label" parent="inter/VBoxContainer" unique_id=1912358533]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Общая громкость"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="inter/VBoxContainer" unique_id=806801232]
+layout_mode = 2
+
+[node name="space" type="Control" parent="inter/VBoxContainer/HBoxContainer" unique_id=1877719500]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSlider" type="HSlider" parent="inter/VBoxContainer/HBoxContainer" unique_id=1577536993]
+texture_filter = 1
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+theme_override_icons/grabber = ExtResource("5_v1hle")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_h6son")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_p7ghj")
+theme_override_styles/slider = SubResource("StyleBoxFlat_h6son")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_vimye")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_p7ghj")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="space2" type="Control" parent="inter/VBoxContainer/HBoxContainer" unique_id=1794953438]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="toMainMenu" parent="inter" unique_id=489963683 instance=ExtResource("3_v1hle")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44038, 0.07053094, 0.21441263, 1)
+theme_override_font_sizes/font_size = 30
+text = "В главное меню"
+
+[connection signal="pressed" from="inter/rows/columnLeft/displayMode" to="." method="_on_display_mode_pressed"]
+[connection signal="pressed" from="inter/rows/columnLeft/vsyncMode" to="." method="_on_vsync_mode_pressed"]
+[connection signal="pressed" from="inter/rows/columnLeft/FPSLock" to="." method="_on_fps_lock_pressed"]
+[connection signal="pressed" from="inter/rows/columnRight/auraEffect" to="." method="_on_aura_effect_pressed"]
+[connection signal="pressed" from="inter/rows/columnRight/zernistMode" to="." method="_on_zernist_mode_pressed"]
+[connection signal="pressed" from="inter/rows/columnRight/lightsConfig" to="." method="_on_lights_config_pressed"]
+[connection signal="drag_ended" from="inter/VBoxContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_drag_ended"]
+[connection signal="mouse_entered" from="inter/VBoxContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_mouse_entered"]
+[connection signal="mouse_exited" from="inter/VBoxContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_mouse_exited"]
+[connection signal="pressed" from="inter/toMainMenu" to="." method="_on_to_main_menu_pressed"]

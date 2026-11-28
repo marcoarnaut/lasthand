@@ -1,0 +1,34 @@
+[
+	{
+		"type": "dialog",
+		"id": "intro"
+	},
+	{
+		"type": "dosie",
+		"id": "creating deck"
+	},
+	{
+		"type": "dialog",
+		"id": "questions"
+	},
+	{
+		"type": "dialog",
+		"id": "guide"
+	},
+	{
+		"type": "game",
+		"id": "main state"
+	},
+	{
+		"type": "dialog",
+		"id": "end-lose"
+	},
+	{
+		"type": "dialog",
+		"id": "end-win"
+	},
+	{
+		"type": "end",
+		"id": "ending"
+	}
+]

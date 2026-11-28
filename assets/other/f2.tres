@@ -1,0 +1,9 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://jaqdg510e2cc"]
+
+[ext_resource type="Texture2D" uid="uid://b1n00ypci4igh" path="res://assets/icons/death_f2.png" id="1_xjkpb"]
+[ext_resource type="Texture2D" uid="uid://chflc5wskf0mp" path="res://assets/icons/death_f2_n.png" id="2_vhvbl"]
+
+[resource]
+diffuse_texture = ExtResource("1_xjkpb")
+normal_texture = ExtResource("2_vhvbl")
+texture_filter = 1

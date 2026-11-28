@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dnrup0w0ci3gb"]
+
+[ext_resource type="Script" uid="uid://k7fkr81jp0ty" path="res://scenes/menu/menu.gd" id="1_klgdb"]
+[ext_resource type="Texture2D" uid="uid://cnvwu2arskg7s" path="res://assets/icons/logo.png" id="2_e0arn"]
+[ext_resource type="FontFile" uid="uid://be7tcsqnm425l" path="res://assets/fonts/pixel.ttf" id="3_e0arn"]
+[ext_resource type="PackedScene" uid="uid://dfpcmicxyiw8p" path="res://scenes/ui/UImenuBtn/UImenuBtn.tscn" id="5_y1o0p"]
+[ext_resource type="Texture2D" uid="uid://8h2qbq6nvxph" path="res://assets/icons/light.png" id="7_3y2rt"]
+
+[node name="menu" type="Control" unique_id=637613858]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_klgdb")
+
+[node name="bg" type="ColorRect" parent="." unique_id=1416287159]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0.019607844, 1)
+
+[node name="dec" type="TextureRect" parent="." unique_id=1090036848]
+modulate = Color(1, 1, 1, 0.4392157)
+texture_filter = 1
+custom_minimum_size = Vector2(50, 100)
+layout_mode = 0
+offset_left = 286.0
+offset_top = -169.0
+offset_right = 1672.0
+offset_bottom = 1217.0
+texture = ExtResource("7_3y2rt")
+
+[node name="inter" type="VBoxContainer" parent="." unique_id=335288753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 740.0
+offset_top = 412.0
+offset_right = 1180.0
+offset_bottom = 671.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="inter" unique_id=498479029]
+layout_mode = 2
+alignment = 1
+
+[node name="space2" type="Control" parent="inter/HBoxContainer" unique_id=1155020004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="logo" type="TextureRect" parent="inter/HBoxContainer" unique_id=2090671952]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_e0arn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="space" type="Control" parent="inter/HBoxContainer" unique_id=896896099]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="name" type="Label" parent="inter/HBoxContainer" unique_id=11272396]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.37518752, 0.4049859, 0.6654185, 1)
+theme_override_fonts/font = ExtResource("3_e0arn")
+theme_override_font_sizes/font_size = 55
+text = "Last Hand"
+
+[node name="space3" type="Control" parent="inter/HBoxContainer" unique_id=800667049]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="play" parent="inter" unique_id=2133234149 instance=ExtResource("5_y1o0p")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5772343, 0.60943604, 0.8361312, 1)
+theme_override_font_sizes/font_size = 30
+text = "Играть"
+
+[node name="settings" parent="inter" unique_id=473886160 instance=ExtResource("5_y1o0p")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.60784316, 0.8352941, 1)
+theme_override_font_sizes/font_size = 30
+text = "Настройки"
+
+[node name="exit" parent="inter" unique_id=1290809134 instance=ExtResource("5_y1o0p")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44038, 0.07053094, 0.21441263, 1)
+theme_override_font_sizes/font_size = 30
+text = "Выйти"
+
+[connection signal="pressed" from="inter/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="inter/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="inter/exit" to="." method="_on_exit_pressed"]
